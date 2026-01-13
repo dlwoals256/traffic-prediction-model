@@ -69,7 +69,7 @@ Refer to the respective sample pkl files for the actual input and output data fo
 
 ## Evaluation Metrics and Task 1 Ranking
 
-$ \text{MAE} \frac{1}{n} \sum^n_{i=1} |x_i - x| $
+![MAE](mae.png)
 
 Use basic MAE as the evaluation metric, but adjust the final ranking based on inference time.
 
