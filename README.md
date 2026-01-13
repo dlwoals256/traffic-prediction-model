@@ -27,6 +27,55 @@ You can specify any desired length within the maximum 100 points as the input le
 Example: To use only the last 10 time points including t, slice only the last 10 time points from each input sample → Indexing = [-10: , :]
 Refer to the detailed data description section below and the provided test_inputs_sample.pkl and test_outputs_sample.pkl files.
 
+## Data Description
+
+✏️ Training Data (train_data.csv)
+
+A CSV file containing 700,000 rows x 28 columns.
+
+Each row represents observations of a single subject at 100-millisecond intervals (1/10th of a second).
+
+Column Information:
+- fwd_pkt_count: Total packets in the forward direction
+- bwd_pkt_count: Total packets in the backward direction
+- fwd_tcp_pkt_count: TCP packets in the forward direction
+- bwd_tcp_pkt_count: TCP packets in the backward direction
+- fwd_udp_pkt_count: UDP packets in the forward direction
+- bwd_udp_pkt_count: Number of UDP packets in the backward direction
+- traffic_volume: Traffic size (bytes)
+- peak_volume: When the current row's time is t, the maximum traffic_volume value occurring within the 1-second interval from t+1 to t+10
+
+For meanings of other column items, refer to `t1_codebook.csv`.
+
+🎯 Evaluation Data (test_inputs.pkl)
+
+Input Data:
+- 163,854 numpy arrays of size 100 × 27
+- shape = (163854, 100, 27)
+- 100 rows represent observations from t-99 to t in sequence
+- Column structure is identical to training data (except peak_volume)
+- Refer to test_set_columns.csv
+- File path: “/aif/data/test_inputs.pkl”
+Output Data (Labels):
+- 163,854 × 1 numpy array
+- The peak_volume value corresponding to the t-time point (= last row) for each sample in the input data = The maximum traffic_volume value from t+1 to t+10.
+
+Input and output corresponds to as one set with matching indices.
+
+Refer to the respective sample pkl files for the actual input and output data formats:
+
+- `test_inputs_sample.pkl`
+- `test_outputs_sample.pkl`
+
+## Evaluation Metrics and Task 1 Ranking
+
+$ \text{MAE} \frac{1}{n} \sum^n_{i=1} |x_i - x| $
+
+Use basic MAE as the evaluation metric, but adjust the final ranking based on inference time.
+
+By default, lower MAE on the leaderboard score yields a higher rank.
+If MAE differences are close, and the MAE difference with the next rank(s) is within 0.1%, the faster inference speed is assigned a higher rank.
+
 # Experiment table
 
 | **Experiment number** | **Hypothesis** | **Action** | **Leaderboard Score(High score: 2,000,000)** | **Lesson** |
