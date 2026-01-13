@@ -7,7 +7,9 @@ A model trained for network traffic prediction hackathon. problem and data provi
 Data is not for public, so I cannot upload. But here's the description:
 
 ## Problem Description
+
 🎓 Problem
+
 Using data from up to 10 seconds prior, predict the maximum traffic_volume value within the next 10 intervals of 100 milliseconds each.
 
 Input: Observed values up to a maximum of 100 past time points (t ~ t-99), where t is the current time point.
